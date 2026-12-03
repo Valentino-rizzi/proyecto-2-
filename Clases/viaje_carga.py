@@ -1,10 +1,4 @@
-from dataclasses import dataclass
-from decimal import Decimal
-
-from Clases.carga import Carga
-
-
-@dataclass
 class ViajeCarga:
-    carga: Carga
-    peso_kg: Decimal
+    def __init__(self, carga, peso_kg):
+        self.carga = carga
+        self.peso_kg = peso_kg

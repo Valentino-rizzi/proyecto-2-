@@ -9,7 +9,7 @@ config = {
     'database': 'transporte',
 }
 
-def listar_vehiculos(conexion) -> list[Vehiculo]:
+def listar_vehiculos(conexion):
     with conexion.cursor(dictionary=True) as cursor:
         cursor.execute(
             """

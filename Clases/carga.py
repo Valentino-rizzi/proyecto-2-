@@ -1,7 +1,4 @@
-from dataclasses import dataclass
-
-
-@dataclass
 class Carga:
-    nombre: str
-    id: int | None = None
+    def __init__(self, nombre, id=None):
+        self.nombre = nombre
+        self.id = id

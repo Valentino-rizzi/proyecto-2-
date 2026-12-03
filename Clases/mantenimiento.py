@@ -1,20 +1,21 @@
-from dataclasses import dataclass
-from datetime import date
-from decimal import Decimal
-from typing import Literal
-
-from Clases.vehiculo import Vehiculo
-
-
-@dataclass
 class Mantenimiento:
-    vehiculo: Vehiculo
-    fecha_entrada: date
-    tipo: Literal["preventivo", "correctivo"]
-    costo: Decimal
-    id: int | None = None
-    fecha_salida: date | None = None
-    observaciones: str | None = None
+    def __init__(
+        self,
+        vehiculo,
+        fecha_entrada,
+        tipo,
+        costo,
+        id=None,
+        fecha_salida=None,
+        observaciones=None,
+    ):
+        self.vehiculo = vehiculo
+        self.fecha_entrada = fecha_entrada
+        self.tipo = tipo
+        self.costo = costo
+        self.id = id
+        self.fecha_salida = fecha_salida
+        self.observaciones = observaciones
 
-    def esta_en_curso(self) -> bool:
+    def esta_en_curso(self):
         return self.fecha_salida is None

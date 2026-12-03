@@ -1,34 +1,42 @@
-from dataclasses import dataclass, field
-from datetime import date
 from decimal import Decimal
 
-from Clases.cliente import Cliente
-from Clases.vehiculo import Vehiculo
-from Clases.viaje_carga import ViajeCarga
 
-
-@dataclass
 class Viaje:
-    cliente: Cliente
-    vehiculo: Vehiculo
-    origen: str
-    destino: str
-    fecha_salida: date
-    fecha_prevista_entrega: date
-    tarifa_por_km: Decimal
-    cargas: list[ViajeCarga] = field(default_factory=list)
-    id: int | None = None
-    fecha_real_entrega: date | None = None
-    km_recorridos: Decimal | None = None
-    penalidad: Decimal | None = None
+    def __init__(
+        self,
+        cliente,
+        vehiculo,
+        origen,
+        destino,
+        fecha_salida,
+        fecha_prevista_entrega,
+        tarifa_por_km,
+        cargas=None,
+        id=None,
+        fecha_real_entrega=None,
+        km_recorridos=None,
+        penalidad=None,
+    ):
+        self.cliente = cliente
+        self.vehiculo = vehiculo
+        self.origen = origen
+        self.destino = destino
+        self.fecha_salida = fecha_salida
+        self.fecha_prevista_entrega = fecha_prevista_entrega
+        self.tarifa_por_km = tarifa_por_km
+        self.cargas = [] if cargas is None else cargas
+        self.id = id
+        self.fecha_real_entrega = fecha_real_entrega
+        self.km_recorridos = km_recorridos
+        self.penalidad = penalidad
 
-    def peso_total_kg(self) -> Decimal:
+    def peso_total_kg(self):
         return sum((detalle.peso_kg for detalle in self.cargas), Decimal("0"))
 
-    def excede_capacidad(self) -> bool:
+    def excede_capacidad(self):
         return self.peso_total_kg() > self.vehiculo.cap_max_kg
 
-    def fue_entregado_con_demora(self) -> bool:
+    def fue_entregado_con_demora(self):
         return (
             self.fecha_real_entrega is not None
             and self.fecha_real_entrega > self.fecha_prevista_entrega
