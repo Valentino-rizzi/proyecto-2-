@@ -1,6 +1,6 @@
 import mysql.connector
 
-from vehiculo import Vehiculo
+from Clases.vehiculo import Vehiculo
 
 config = {
     'user': 'root',

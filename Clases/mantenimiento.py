@@ -3,7 +3,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Literal
 
-from vehiculo import Vehiculo
+from Clases.vehiculo import Vehiculo
 
 
 @dataclass

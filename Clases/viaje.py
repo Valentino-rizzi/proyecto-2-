@@ -2,9 +2,9 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
-from cliente import Cliente
-from vehiculo import Vehiculo
-from viaje_carga import ViajeCarga
+from Clases.cliente import Cliente
+from Clases.vehiculo import Vehiculo
+from Clases.viaje_carga import ViajeCarga
 
 
 @dataclass

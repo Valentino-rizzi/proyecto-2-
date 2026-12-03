@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from carga import Carga
+from Clases.carga import Carga
 
 
 @dataclass
