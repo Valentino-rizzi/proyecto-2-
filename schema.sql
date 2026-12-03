@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS transporte
 USE transporte;
 
 CREATE TABLE IF NOT EXISTS flota (
-    patente VARCHAR(15) PRIMARY KEY,
+    patente VARCHAR(7) PRIMARY KEY,
     marca VARCHAR(50) NOT NULL,
     modelo VARCHAR(50) NOT NULL,
     tipo_vehiculo VARCHAR(40) NOT NULL,
