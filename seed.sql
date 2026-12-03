@@ -1,6 +1,6 @@
 USE transporte;
 
-INSERT INTO vehiculos (
+INSERT INTO flota (
     patente, marca, modelo, tipo_vehiculo,
     cap_max_kg, estado_operativo,
     km_actual, valor_reposicion
