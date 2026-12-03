@@ -1,38 +1,30 @@
+from os import getenv
+
 import mysql.connector
 
-from Clases.vehiculo import Vehiculo
+from Clases.menu import Menu
 
+# Obtiene los datos del entorno o usa valores por defecto si no están definidos
 config = {
-    'user': 'root',
-    'password': '',
-    'host': 'localhost',
-    'database': 'transporte',
+    "user": getenv("MYSQL_USER", "root"),
+    "password": getenv("MYSQL_PASSWORD", ""),
+    "host": getenv("MYSQL_HOST", "localhost"),
+    "port": getenv("MYSQL_PORT", "3306"),
+    "database": getenv("MYSQL_DATABASE", "transporte"),
 }
 
-def listar_vehiculos(conexion):
-    with conexion.cursor(dictionary=True) as cursor:
-        cursor.execute(
-            """
-            SELECT patente, marca, modelo, tipo_vehiculo, cap_max_kg,
-                   estado_operativo, km_actual, valor_reposicion
-            FROM flota
-            ORDER BY patente
-            """
-        )
-        return [Vehiculo(**fila) for fila in cursor.fetchall()]
-
-
+# Funcion principal que establece la conexion con la base de datos y ejecuta el menu
 def main():
-    with mysql.connector.connect(**config) as conexion:
-        vehiculos = listar_vehiculos(conexion)
-
-    if not vehiculos:
-        print("No hay vehículos cargados en la flota.")
+    try:
+        with mysql.connector.connect(**config) as conexion:
+            Menu(conexion).ejecutar()
+    except mysql.connector.Error as error:
+        print(f"No se pudo conectar a MySQL: {error}")
         return
+    except (EOFError, KeyboardInterrupt):
+        print("\nPrograma finalizado.")
 
-    for vehiculo in vehiculos:
-        print(f"{vehiculo.patente} | {vehiculo.marca} | {vehiculo.modelo}")
 
-
+# Si este archivo se ejecuta, llama a la función main
 if __name__ == "__main__":
     main()
