@@ -1,5 +1,7 @@
 import mysql.connector
 
+from vehiculo import Vehiculo
+
 config = {
     'user': 'root',
     'password': '',
@@ -7,10 +9,17 @@ config = {
     'database': 'transporte',
 }
 
-def listar_vehiculos(conexion):
-    with conexion.cursor() as cursor:
-        cursor.execute("SELECT patente, marca, modelo FROM flota ORDER BY patente")
-        return cursor.fetchall()
+def listar_vehiculos(conexion) -> list[Vehiculo]:
+    with conexion.cursor(dictionary=True) as cursor:
+        cursor.execute(
+            """
+            SELECT patente, marca, modelo, tipo_vehiculo, cap_max_kg,
+                   estado_operativo, km_actual, valor_reposicion
+            FROM flota
+            ORDER BY patente
+            """
+        )
+        return [Vehiculo(**fila) for fila in cursor.fetchall()]
 
 
 def main():
@@ -21,8 +30,8 @@ def main():
         print("No hay vehículos cargados en la flota.")
         return
 
-    for patente, marca, modelo in vehiculos:
-        print(f"{patente} | {marca} | {modelo}")
+    for vehiculo in vehiculos:
+        print(f"{vehiculo.patente} | {vehiculo.marca} | {vehiculo.modelo}")
 
 
 if __name__ == "__main__":
