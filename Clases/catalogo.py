@@ -5,7 +5,7 @@ from transacciones import transaccion
 
 
 def buscar_vehiculo(cursor, patente):
-    # La misma unidad no puede cambiar de estado mientras se le asigna un viaje.
+    # Bloqueamos la fila hasta que termine la transacción para evitar que se cambie el estado del vehículo mientras se le asigna un viaje.
     cursor.execute("SELECT * FROM flota WHERE patente = %s FOR UPDATE", (patente,))
     fila = cursor.fetchone()
     if fila is None:
@@ -36,13 +36,12 @@ class Catalogo:
         with transaccion(self.conexion) as cursor:
             cursor.execute(
                 """
-                INSERT INTO flota (patente, marca, modelo, tipo_vehiculo, cap_max_kg,
-                                  estado_operativo, km_actual, valor_reposicion)
+                INSERT INTO flota (patente, marca, modelo, tipo_vehiculo, cap_max_kg, estado_operativo, km_actual, valor_reposicion)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (vehiculo.patente, vehiculo.marca, vehiculo.modelo, vehiculo.tipo_vehiculo,
-                 vehiculo.cap_max_kg, vehiculo.estado_operativo, vehiculo.km_actual,
-                 vehiculo.valor_reposicion),
+                vehiculo.cap_max_kg, vehiculo.estado_operativo, vehiculo.km_actual,
+                vehiculo.valor_reposicion),
             )
 
     def agregar_cliente(self, cliente):

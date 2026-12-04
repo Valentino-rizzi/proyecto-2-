@@ -1,5 +1,6 @@
 from transacciones import transaccion
 
+# COALESCE: se usa para reemplazar valores nulos por 0, evitando que la suma de ingresos o costos sea nula si no hay viajes o mantenimientos.
 
 # Consulta para reporte de flota, con subconsultas para viajes y mantenimientos
 FLOTA = """
@@ -18,7 +19,7 @@ LEFT JOIN (
 ) m ON m.patente = f.patente
 """
 
-
+# Consulta para reporte de clientes, con subconsultas para viajes y penalidades
 CLIENTES = """
 SELECT c.dni, c.nombre, COUNT(v.id) AS viajes,
         SUM(CASE WHEN v.penalidad > 0 THEN 1 ELSE 0 END) AS viajes_penalizados,
@@ -28,6 +29,7 @@ LEFT JOIN viajes v ON v.cliente_dni = c.dni
 GROUP BY c.dni, c.nombre
 """
 
+# Consulta para reporte de cargas, con subconsulta para viajes y kilos transportados
 CARGAS = """
 SELECT c.id, c.nombre, COUNT(vc.id_viaje) AS viajes,
         COALESCE(SUM(vc.peso_kg), 0) AS kilos
@@ -36,6 +38,7 @@ LEFT JOIN viaje_cargas vc ON vc.id_carga = c.id
 GROUP BY c.id, c.nombre
 """
 
+# Lista de reportes disponibles, con su nombre y la consulta SQL correspondiente + una sentencia extra para ordenar los resultados según el criterio del reporte.
 REPORTES = (
     ("Vehículos con más viajes", FLOTA + " ORDER BY viajes DESC, f.patente"),
     ("Vehículos con mayor ingreso", FLOTA + " ORDER BY ingreso_neto DESC, f.patente"),
@@ -45,7 +48,7 @@ REPORTES = (
     ("Cargas más transportadas", CARGAS + " ORDER BY viajes DESC, kilos DESC, c.id"),
 )
 
-
+# Función para obtener el reporte según la opción seleccionada, ejecutando la consulta SQL correspondiente y devolviendo los resultados.
 def obtener_reporte(conexion, opcion):
     with transaccion(conexion) as cursor:
         cursor.execute(REPORTES[opcion][1])
